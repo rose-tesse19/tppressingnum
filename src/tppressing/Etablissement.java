@@ -319,7 +319,7 @@ Client client = rechercher(tabC[0], tabC[1]);
 String[] tabP = br.readLine().trim().split(" : ");
 char categorie = tabP[0].charAt(0);
 Prestation prest;
-    if (tabP.length == 1) {
+    if (tabP.length == 2) {   // categorie et prix : prestation standard
     prest = new PrestationStandard(categorie);
         } else if (tabP[1].equals("true") || tabP[1].equals("false")) {
     prest = new PrestationExpress(categorie, Boolean.parseBoolean(tabP[1]));
