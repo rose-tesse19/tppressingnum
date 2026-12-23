@@ -141,4 +141,115 @@ public class Etablissement {
         return prix;
     }
 
+    //partie 2 
+   public void deposer(){
+    Scanner sc = new Scanner(System.in);
+
+    // On demande qui est le client 
+    System.out.println("Nom ?");
+    String nomClient = sc.nextLine();
+    System.out.println("Telephone ?");
+    String tel = sc.nextLine();
+
+    // On le cherche, et s'il n'existe pas on l'ajoute
+    Client client = rechercher(nomClient, tel);
+    if (client == null) {
+        client = ajouter(nomClient, tel);
+    }
+
+    String autreVetement = "oui";
+    while (autreVetement.equals("oui")) {
+        // On demande le vetement
+        char categorie = Prestation.choisirCategorie(sc);
+        System.out.println("1 = standard, 2 = express, 3 = intensive");
+        int choix = Integer.parseInt(sc.nextLine());
+
+        // On enregistre le depot
+        double prix;
+        if (choix == 1) {
+            prix = ajouter(client, categorie);
+        } else if (choix == 2) {
+            System.out.println("Est ce qu'il faut le faire repasser ? (oui ou non)");
+            boolean repassage = sc.nextLine().equals("oui");
+            prix = ajouter(client, categorie, repassage);
+        } else {
+            System.out.println("est ce qu'il y a une tache ? 0 = sueur, 1 = vin, 2 = graisse, 3 = encre");
+            int tache = Integer.parseInt(sc.nextLine());
+            prix = ajouter(client, categorie, tache);
+        }
+        System.out.println("Prix : " + prix + " euros");
+
+        // On demande s'il y en a un autre
+        System.out.println("Un autre vetement ? (oui ou non)");
+        autreVetement = sc.nextLine();
+    }
+}
+        
+    public void retirer (){     
+    Scanner sc = new Scanner(System.in);
+   // On demande qui est le client                               
+    System.out.println("Nom ?");  
+    String nomClient = sc.nextLine();
+    System.out.println("Telephone ?");
+    String tel = sc.nextLine();
+    
+     Client client = rechercher(nomClient, tel);
+    if (client == null) {
+        System.out.println("Client inconnu");
+        return;
+    }
+   // On affiche ses vetements pas encore recuperes
+    int nombre = 0;
+    for (int i = 0; i < nbreDepots; i++) {
+        if (tabDepots[i].getClient() == client && !tabDepots[i].recuperer()) {
+            System.out.println(tabDepots[i]);
+            nombre++;
+        }
+    }
+    if (nombre == 0) {
+        System.out.println("Aucun vetement a recuperer");
+        return;
+    }
+    // On enregistre la recuperation
+    for (int i = 0; i < nbreDepots; i++) {
+        if (tabDepots[i].getClient() == client && !tabDepots[i].recuperer()) {
+            tabDepots[i].retirer();
+        }
+    }
+    System.out.println(nombre + " vetement(s) recupere(s)");    
+    }
+    
+    
+    public void lister(LocalDate dateD){
+    System.out.println("Depots du " + dateD + " :");
+    int nombre = 0;
+
+    for (int i = 0; i < nbreDepots; i++) {
+        if (tabDepots[i].getDateD().toLocalDate().equals(dateD)) {
+            System.out.println(tabDepots[i]);
+            nombre++;
+        }
+    }
+    if (nombre == 0) {
+        System.out.println("Aucun depot a cette date");
+    }
+}           
+   public void lister (String nom, String tel, LocalDate dateDeb, LocalDate dateFin){
+    // On cherche le client
+    Client client = rechercher(nom, tel);
+    if (client == null) {
+        System.out.println("Client inconnu");
+        return;
+    }
+    // On regarde les depots un par un
+    for (int i = 0; i < nbreDepots; i++) {
+        LocalDate date = tabDepots[i].getDateD().toLocalDate();
+
+        if (tabDepots[i].getClient() == client
+                && !date.isBefore(dateDeb)
+                && !date.isAfter(dateFin)) {
+            System.out.println(tabDepots[i]);
+        }
+    }   
+   }
 }
