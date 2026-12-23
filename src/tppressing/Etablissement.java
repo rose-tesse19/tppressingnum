@@ -252,4 +252,85 @@ public class Etablissement {
         }
     }   
    }
+
+    public void versFichierClients() throws IOException {
+        FileWriter fich = new FileWriter(FICH_CLIENTS);
+        //ouverture du fichier texte en mode écriture
+        for (int i = 0; i < nbreClients; i++) {
+            Client c = tabClients[i];
+            String ligne = c.versFichier();
+            fich.write(ligne + System.lineSeparator());
+        }
+        fich.close();
+    }
+
+    public void depuisFicherClients() throws FileNotFoundException, IOException {
+        FileReader fich = new FileReader(FICH_CLIENTS);
+        //ouverture du fichier en mode lecture
+        BufferedReader br = new BufferedReader(fich);
+        nbreClients = 0;
+        String ligne = br.readLine(); //Lire une ligne
+        while (ligne != null) {
+            Client c;
+            String tab[] = ligne.split(" : ");
+            if (tab.length == 2) {
+                c = new Client(tab[0], tab[1]);
+            } else {
+                c = new Client(tab[0], tab[1], tab[2]);
+            }
+            tabClients[nbreClients] = c;
+            nbreClients++;
+            ligne = br.readLine();
+        }
+        fich.close();
+    }
+
+    public void versFichierDepots() throws IOException {
+        FileWriter fich = new FileWriter(FICH_DEPOTS);
+        //ouverture du fichier texte en mode écriture
+        for (int i = 0; i < nbreDepots; i++) {
+            Depot d = tabDepots[i];
+            String ligne = d.versFichier();
+            fich.write(ligne + System.lineSeparator());
+        }
+        fich.close();
+    }
+
+    public void depuisFichierDepots() throws FileNotFoundException, IOException {
+        FileReader fich = new FileReader(FICH_DEPOTS);
+        //ouverture du fichier en mode lecture
+        BufferedReader br = new BufferedReader(fich);
+        nbreDepots = 0;
+        String ligne = br.readLine(); //Lire une ligne
+        while (ligne != null) {
+            String tab[] = ligne.split(" : ");
+            int num = Integer.parseInt(tab[0]);
+            LocalDateTime depot = LocalDateTime.parse(tab[1]);
+            LocalDateTime retrait = null;
+
+            if (tab.length == 3) {
+                retrait = LocalDateTime.parse(tab[2]);
+            }
+           // 2e ligne du fichier : le client
+String[] tabC = br.readLine().split(" : ");
+Client client = rechercher(tabC[0], tabC[1]);
+
+// 3e ligne du fichier : la prestation
+String[] tabP = br.readLine().trim().split(" : ");
+char categorie = tabP[0].charAt(0);
+Prestation prest;
+    if (tabP.length == 1) {
+    prest = new PrestationStandard(categorie);
+        } else if (tabP[1].equals("true") || tabP[1].equals("false")) {
+    prest = new PrestationExpress(categorie, Boolean.parseBoolean(tabP[1]));
+        } else {
+    prest = new PrestationIntensive(categorie, Integer.parseInt(tabP[1]));
+        }
+
+tabDepots[nbreDepots] = new Depot(num, client, prest, prest.nettoyage(tabTarifs), depot);
+            nbreDepots++;
+            ligne = br.readLine();
+        }
+        fich.close();
+    }
 }

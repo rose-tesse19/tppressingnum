@@ -7,6 +7,8 @@ rôle : Programme permettant de gérer les activités d'un pressing
  */
 package tppressing;
 
+import java.io.File;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Scanner;
 
@@ -19,11 +21,19 @@ public class TPPressing {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         Scanner sc = new Scanner(System.in);
 
         // On cree l'etablissement
         Etablissement monEtab = new Etablissement("Pressing", Etablissement.Tarifs());
+
+        // On charge les fichiers 
+        if (new File("FichierClients.txt").exists()) {
+            monEtab.depuisFicherClients();
+        }
+        if (new File("FichierDepots.txt").exists()) {
+            monEtab.depuisFichierDepots();
+        }
 
         // Le menu
         String choix = "";
@@ -61,6 +71,8 @@ public class TPPressing {
         }
 
         
+        monEtab.versFichierClients();
+        monEtab.versFichierDepots();
         System.out.println("Au revoir ");
     }
 }
