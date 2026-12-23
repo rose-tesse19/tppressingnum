@@ -328,6 +328,7 @@ Prestation prest;
         }
 
 tabDepots[nbreDepots] = new Depot(num, client, prest, prest.nettoyage(tabTarifs), depot);
+tabDepots[nbreDepots].restaurerDateR(retrait);
             nbreDepots++;
             ligne = br.readLine();
         }

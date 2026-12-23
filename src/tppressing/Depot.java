@@ -55,6 +55,11 @@ public class Depot {
         this.dateR = LocalDateTime.now();
     }
     
+    // remet la date de recuperation lue dans le fichier
+    public void restaurerDateR(LocalDateTime date) {
+        this.dateR = date;
+    }
+
     public Client getClient() {
     return client;
         }
