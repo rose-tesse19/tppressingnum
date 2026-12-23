@@ -1,0 +1,10 @@
+build/
+dist/
+out/
+nbproject/private/
+*.class
+__MACOSX/
+.DS_Store
+# donnees clients generees a l'execution
+FichierClients.txt
+FichierDepots.txt
